@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LotoFoot Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Logiciel local</p>
+          <h1>LotoFoot Studio</h1>
+          <p class="hero-text">
+            Prépare tes grilles Loto Foot, estime le coût de tes multiples et garde une trace de tes pronostics favoris directement dans ton navigateur.
+          </p>
+        </div>
+        <div class="hero-card" aria-label="Résumé de la grille">
+          <span id="matchCount">7 matchs</span>
+          <strong id="gridCost">1,00 €</strong>
+          <small>coût estimé</small>
+        </div>
+      </header>
+
+      <section class="toolbar" aria-label="Actions principales">
+        <label>
+          Format
+          <select id="gridSize">
+            <option value="7">Loto Foot 7</option>
+            <option value="8">Loto Foot 8</option>
+            <option value="12">Loto Foot 12</option>
+            <option value="15">Loto Foot 15</option>
+          </select>
+        </label>
+        <label>
+          Mise de base
+          <input id="stake" type="number" min="0.1" step="0.1" value="1" />
+        </label>
+        <button id="randomize" type="button">Générer une grille</button>
+        <button id="clear" type="button" class="secondary">Réinitialiser</button>
+      </section>
+
+      <section class="layout">
+        <form id="matches" class="matches" aria-label="Pronostics des matchs"></form>
+
+        <aside class="panel" aria-label="Analyse de la grille">
+          <h2>Analyse</h2>
+          <dl class="stats">
+            <div>
+              <dt>Combinaisons</dt>
+              <dd id="combinationCount">1</dd>
+            </div>
+            <div>
+              <dt>Matchs couverts en multiple</dt>
+              <dd id="multipleCount">0</dd>
+            </div>
+            <div>
+              <dt>Profil</dt>
+              <dd id="riskProfile">Simple</dd>
+            </div>
+          </dl>
+
+          <h3>Répartition</h3>
+          <div id="distribution" class="distribution"></div>
+
+          <h3>Notes</h3>
+          <textarea id="notes" rows="6" placeholder="Ex. Favoriser les nuls sur les matchs serrés..."></textarea>
+
+          <button id="save" type="button" class="full">Sauvegarder dans le navigateur</button>
+          <p id="saveStatus" class="save-status" role="status" aria-live="polite"></p>
+        </aside>
+      </section>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
